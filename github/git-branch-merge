@@ -1,0 +1,8 @@
+In Git, branching isolates your development work without affecting the stable codebase, while merging combines those independent lines of history back into a single branch.Standard WorkflowFollow these sequential steps to safely create a feature branch, make modifications, and merge it back into your primary codebase.1. Create and Switch to a New BranchRun this unified command to immediately generate a new branch and switch your working context to it:bashgit checkout -b feature-name
+(Alternatively, use git switch -c feature-name on newer Git versions).2. Make and Commit ChangesEdit your local files, stage the updates, and commit them to establish a timeline distinct from your primary branch:bashgit add .
+git commit -m "Add new feature details"
+3. Update the Target BranchSwitch back to your target deployment branch (commonly named main or master) and pull the latest remote additions to prevent out-of-date states:bashgit checkout main
+git pull origin main
+4. Execute the MergeIntegrate the changes from your feature branch into the currently checked-out branch (main):bashgit merge feature-name
+5. Push and Clean UpSend the newly merged code to the remote repository and safely erase the local feature branch pointer since its history is now integrated:bashgit push origin main
+git branch -d feature-name
